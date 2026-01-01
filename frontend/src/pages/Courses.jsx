@@ -118,7 +118,7 @@ const CoursesPage = ({ token: tokenProp }) => {
     setSaving(true)
     setError('')
     try {
-      const payload = { ...form, teacherId: form.teacherId ? Number(form.teacherId) : null }
+      const payload = { ...form, teacherId: form.teacherId || null }
       if (editingId) {
         await updateCourse(editingId, payload, token)
         setCourses((prev) => prev.map((c) => (c.id === editingId ? { ...c, ...payload } : c)))

@@ -19,8 +19,8 @@ public class StudentsController(ApplicationDbContext context) : ControllerBase
         return Ok(students);
     }
 
-    [HttpGet("{id:int}")]
-    public async Task<ActionResult<Student>> Get(int id)
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<Student>> Get(Guid id)
     {
         var student = await context.Students.FindAsync(id);
         return student is null ? NotFound() : Ok(student);
@@ -35,9 +35,9 @@ public class StudentsController(ApplicationDbContext context) : ControllerBase
         return CreatedAtAction(nameof(Get), new { id = student.Id }, student);
     }
 
-    [HttpPut("{id:int}")]
+    [HttpPut("{id:guid}")]
     [Authorize]
-    public async Task<IActionResult> Update(int id, [FromBody] Student updated)
+    public async Task<IActionResult> Update(Guid id, [FromBody] Student updated)
     {
         var student = await context.Students.FindAsync(id);
         if (student is null) return NotFound();
@@ -56,9 +56,9 @@ public class StudentsController(ApplicationDbContext context) : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete("{id:guid}")]
     [Authorize]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         var student = await context.Students.FindAsync(id);
         if (student is null) return NotFound();

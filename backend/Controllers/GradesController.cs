@@ -11,10 +11,10 @@ namespace backend.Controllers;
 public record CreateEnrollmentDto
 {
     [Required]
-    public int StudentId { get; set; }
+    public Guid StudentId { get; set; }
     
     [Required]
-    public int CourseId { get; set; }
+    public Guid CourseId { get; set; }
     
     public decimal? Score { get; set; }
     
@@ -35,21 +35,38 @@ public class GradesController(ApplicationDbContext context) : ControllerBase
     public async Task<ActionResult<IEnumerable<Enrollment>>> GetAll()
     {
         var grades = await context.Enrollments
-            .Include(e => e.Student)
-            .Include(e => e.Course)
             .OrderByDescending(e => e.UpdatedAt)
             .ToListAsync();
+
+        // MANUALLY LOAD RELATED DATA (Fix for MongoDB provider limitation)
+        var studentIds = grades.Select(e => e.StudentId).Distinct().ToList();
+        var courseIds = grades.Select(e => e.CourseId).Distinct().ToList();
+
+        var students = await context.Students.Where(s => studentIds.Contains(s.Id)).ToDictionaryAsync(s => s.Id);
+        var courses = await context.Courses.Where(c => courseIds.Contains(c.Id)).ToDictionaryAsync(c => c.Id);
+
+        foreach (var grade in grades)
+        {
+            if (students.TryGetValue(grade.StudentId, out var s)) grade.Student = s;
+            if (courses.TryGetValue(grade.CourseId, out var c)) grade.Course = c;
+        }
+
         return Ok(grades);
     }
 
-    [HttpGet("{id:int}")]
-    public async Task<ActionResult<Enrollment>> Get(int id)
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<Enrollment>> Get(Guid id)
     {
         var grade = await context.Enrollments
-            .Include(e => e.Student)
-            .Include(e => e.Course)
             .FirstOrDefaultAsync(e => e.Id == id);
-        return grade is null ? NotFound() : Ok(grade);
+            
+        if (grade is null) return NotFound();
+
+        // Load related data
+        grade.Student = await context.Students.FindAsync(grade.StudentId);
+        grade.Course = await context.Courses.FindAsync(grade.CourseId);
+
+        return Ok(grade);
     }
 
     [HttpPost]
@@ -57,7 +74,7 @@ public class GradesController(ApplicationDbContext context) : ControllerBase
     public async Task<ActionResult<Enrollment>> Create([FromBody] CreateEnrollmentDto dto)
     {
         // Vérifier manuellement que les champs requis sont présents
-        if (dto.StudentId <= 0 || dto.CourseId <= 0)
+        if (dto.StudentId == Guid.Empty || dto.CourseId == Guid.Empty)
         {
             return BadRequest(new { 
                 message = "StudentId et CourseId sont requis et doivent être supérieurs à 0",
@@ -92,16 +109,20 @@ public class GradesController(ApplicationDbContext context) : ControllerBase
         
         // Charger l'enrollment avec les objets de navigation pour la réponse
         var created = await context.Enrollments
-            .Include(e => e.Student)
-            .Include(e => e.Course)
             .FirstOrDefaultAsync(e => e.Id == enrollment.Id);
+        
+        if (created != null)
+        {
+            created.Student = await context.Students.FindAsync(created.StudentId);
+            created.Course = await context.Courses.FindAsync(created.CourseId);
+        }
             
         return CreatedAtAction(nameof(Get), new { id = enrollment.Id }, created);
     }
 
-    [HttpPut("{id:int}")]
+    [HttpPut("{id:guid}")]
     [Authorize]
-    public async Task<IActionResult> Update(int id, [FromBody] Enrollment updated)
+    public async Task<IActionResult> Update(Guid id, [FromBody] Enrollment updated)
     {
         var grade = await context.Enrollments.FindAsync(id);
         if (grade is null) return NotFound();
@@ -119,9 +140,9 @@ public class GradesController(ApplicationDbContext context) : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete("{id:guid}")]
     [Authorize]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         var grade = await context.Enrollments.FindAsync(id);
         if (grade is null) return NotFound();

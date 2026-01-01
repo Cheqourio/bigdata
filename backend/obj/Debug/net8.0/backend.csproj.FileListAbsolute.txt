@@ -154,8 +154,6 @@ C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\Microsoft.IdentityModel.P
 C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
 C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\Microsoft.OpenApi.dll
 C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\Mono.TextTemplating.dll
-C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\MySqlConnector.dll
-C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\Pomelo.EntityFrameworkCore.MySql.dll
 C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\Swashbuckle.AspNetCore.SwaggerUI.dll
@@ -241,3 +239,13 @@ C:\Users\oussa\Desktop\dotnet\backend\obj\Debug\net8.0\backend.pdb
 C:\Users\oussa\Desktop\dotnet\backend\obj\Debug\net8.0\backend.genruntimeconfig.cache
 C:\Users\oussa\Desktop\dotnet\backend\obj\Debug\net8.0\ref\backend.dll
 C:\Users\oussa\Desktop\dotnet\backend\obj\Debug\net8.0\backend.sourcelink.json
+C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\DnsClient.dll
+C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\MongoDB.Bson.dll
+C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\MongoDB.Driver.dll
+C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\MongoDB.EntityFrameworkCore.dll
+C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\SharpCompress.dll
+C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\Snappier.dll
+C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\ZstdSharp.dll
+C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\temp_courses.json
+C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\teachers.json
+C:\Users\oussa\Desktop\dotnet\backend\bin\Debug\net8.0\course_dump.json

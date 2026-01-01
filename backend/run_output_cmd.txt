@@ -1,0 +1,256 @@
+Utilisation des paramètres de lancement à partir de C:\Users\oussa\Desktop\dotnet\backend\Properties\launchSettings.json...
+Génération...
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (12ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='school_admin' AND TABLE_NAME='__EFMigrationsHistory';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1 FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='school_admin' AND TABLE_NAME='__EFMigrationsHistory';
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT `MigrationId`, `ProductVersion`
+      FROM `__EFMigrationsHistory`
+      ORDER BY `MigrationId`;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]
+      No migrations were applied. The database is already up to date.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM `Teachers` AS `t`
+          WHERE `t`.`Code` = 'TCH-010')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT `t`.`Id`, `t`.`Code`, `t`.`Department`, `t`.`Email`, `t`.`FirstName`, `t`.`Hours`, `t`.`LastName`, `t`.`Phone`, `t`.`Seniority`, `t`.`Status`, `t`.`Subject`
+      FROM `Teachers` AS `t`
+      WHERE `t`.`Code` = 'TCH-010'
+      LIMIT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM `Courses` AS `c`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM `Courses` AS `c`
+          WHERE `c`.`Code` = 'CRS-SPE-01')
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM `Students` AS `s`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM `AdminUsers` AS `a`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM `AppSettings` AS `a`)
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (0ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT EXISTS (
+          SELECT 1
+          FROM `Enrollments` AS `e`)
+warn: Microsoft.EntityFrameworkCore.Query[10102]
+      The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (53ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT `s`.`Id`, `s`.`Average`, `s`.`Code`, `s`.`Email`, `s`.`FirstName`, `s`.`LastName`, `s`.`Level`, `s`.`Program`, `s`.`Status`, `s`.`UpdatedAt`
+      FROM `Students` AS `s`
+      LIMIT @__p_0
+warn: Microsoft.EntityFrameworkCore.Query[10102]
+      The query uses a row limiting operator ('Skip'/'Take') without an 'OrderBy' operator. This may lead to unpredictable results. If the 'Distinct' operator is used after 'OrderBy', then make sure to use the 'OrderBy' operator after 'Distinct' as the ordering would otherwise get erased.
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (1ms) [Parameters=[@__p_0='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SELECT `c`.`Id`, `c`.`Code`, `c`.`Department`, `c`.`Description`, `c`.`Hours`, `c`.`Level`, `c`.`Schedule`, `c`.`Status`, `c`.`TeacherId`, `c`.`Title`
+      FROM `Courses` AS `c`
+      LIMIT @__p_0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (14ms) [Parameters=[@p0='?' (Size = 20), @p1='?' (Size = 500), @p2='?' (DbType = Int32), @p3='?' (DbType = Decimal), @p4='?' (Size = 80), @p5='?' (Size = 30), @p6='?' (DbType = Int32), @p7='?' (DbType = DateTime), @p8='?' (Size = 20), @p9='?' (Size = 500), @p10='?' (DbType = Int32), @p11='?' (DbType = Decimal), @p12='?' (Size = 80), @p13='?' (Size = 30), @p14='?' (DbType = Int32), @p15='?' (DbType = DateTime), @p16='?' (Size = 20), @p17='?' (Size = 500), @p18='?' (DbType = Int32), @p19='?' (DbType = Decimal), @p20='?' (Size = 80), @p21='?' (Size = 30), @p22='?' (DbType = Int32), @p23='?' (DbType = DateTime), @p24='?' (Size = 20), @p25='?' (Size = 500), @p26='?' (DbType = Int32), @p27='?' (DbType = Decimal), @p28='?' (Size = 80), @p29='?' (Size = 30), @p30='?' (DbType = Int32), @p31='?' (DbType = DateTime), @p32='?' (Size = 20), @p33='?' (Size = 500), @p34='?' (DbType = Int32), @p35='?' (DbType = Decimal), @p36='?' (Size = 80), @p37='?' (Size = 30), @p38='?' (DbType = Int32), @p39='?' (DbType = DateTime), @p40='?' (Size = 20), @p41='?' (Size = 500), @p42='?' (DbType = Int32), @p43='?' (DbType = Decimal), @p44='?' (Size = 80), @p45='?' (Size = 30), @p46='?' (DbType = Int32), @p47='?' (DbType = DateTime), @p48='?' (Size = 20), @p49='?' (Size = 500), @p50='?' (DbType = Int32), @p51='?' (DbType = Decimal), @p52='?' (Size = 80), @p53='?' (Size = 30), @p54='?' (DbType = Int32), @p55='?' (DbType = DateTime), @p56='?' (Size = 20), @p57='?' (Size = 500), @p58='?' (DbType = Int32), @p59='?' (DbType = Decimal), @p60='?' (Size = 80), @p61='?' (Size = 30), @p62='?' (DbType = Int32), @p63='?' (DbType = DateTime), @p64='?' (Size = 20), @p65='?' (Size = 500), @p66='?' (DbType = Int32), @p67='?' (DbType = Decimal), @p68='?' (Size = 80), @p69='?' (Size = 30), @p70='?' (DbType = Int32), @p71='?' (DbType = DateTime), @p72='?' (Size = 20), @p73='?' (Size = 500), @p74='?' (DbType = Int32), @p75='?' (DbType = Decimal), @p76='?' (Size = 80), @p77='?' (Size = 30), @p78='?' (DbType = Int32), @p79='?' (DbType = DateTime), @p80='?' (Size = 20), @p81='?' (Size = 500), @p82='?' (DbType = Int32), @p83='?' (DbType = Decimal), @p84='?' (Size = 80), @p85='?' (Size = 30), @p86='?' (DbType = Int32), @p87='?' (DbType = DateTime), @p88='?' (Size = 20), @p89='?' (Size = 500), @p90='?' (DbType = Int32), @p91='?' (DbType = Decimal), @p92='?' (Size = 80), @p93='?' (Size = 30), @p94='?' (DbType = Int32), @p95='?' (DbType = DateTime), @p96='?' (Size = 20), @p97='?' (Size = 500), @p98='?' (DbType = Int32), @p99='?' (DbType = Decimal), @p100='?' (Size = 80), @p101='?' (Size = 30), @p102='?' (DbType = Int32), @p103='?' (DbType = DateTime), @p104='?' (Size = 20), @p105='?' (Size = 500), @p106='?' (DbType = Int32), @p107='?' (DbType = Decimal), @p108='?' (Size = 80), @p109='?' (Size = 30), @p110='?' (DbType = Int32), @p111='?' (DbType = DateTime), @p112='?' (Size = 20), @p113='?' (Size = 500), @p114='?' (DbType = Int32), @p115='?' (DbType = Decimal), @p116='?' (Size = 80), @p117='?' (Size = 30), @p118='?' (DbType = Int32), @p119='?' (DbType = DateTime), @p120='?' (Size = 20), @p121='?' (Size = 500), @p122='?' (DbType = Int32), @p123='?' (DbType = Decimal), @p124='?' (Size = 80), @p125='?' (Size = 30), @p126='?' (DbType = Int32), @p127='?' (DbType = DateTime), @p128='?' (Size = 20), @p129='?' (Size = 500), @p130='?' (DbType = Int32), @p131='?' (DbType = Decimal), @p132='?' (Size = 80), @p133='?' (Size = 30), @p134='?' (DbType = Int32), @p135='?' (DbType = DateTime), @p136='?' (Size = 20), @p137='?' (Size = 500), @p138='?' (DbType = Int32), @p139='?' (DbType = Decimal), @p140='?' (Size = 80), @p141='?' (Size = 30), @p142='?' (DbType = Int32), @p143='?' (DbType = DateTime), @p144='?' (Size = 20), @p145='?' (Size = 500), @p146='?' (DbType = Int32), @p147='?' (DbType = Decimal), @p148='?' (Size = 80), @p149='?' (Size = 30), @p150='?' (DbType = Int32), @p151='?' (DbType = DateTime), @p152='?' (Size = 20), @p153='?' (Size = 500), @p154='?' (DbType = Int32), @p155='?' (DbType = Decimal), @p156='?' (Size = 80), @p157='?' (Size = 30), @p158='?' (DbType = Int32), @p159='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p40, @p41, @p42, @p43, @p44, @p45, @p46, @p47);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p48, @p49, @p50, @p51, @p52, @p53, @p54, @p55);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p56, @p57, @p58, @p59, @p60, @p61, @p62, @p63);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p64, @p65, @p66, @p67, @p68, @p69, @p70, @p71);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p72, @p73, @p74, @p75, @p76, @p77, @p78, @p79);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p80, @p81, @p82, @p83, @p84, @p85, @p86, @p87);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p88, @p89, @p90, @p91, @p92, @p93, @p94, @p95);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p96, @p97, @p98, @p99, @p100, @p101, @p102, @p103);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p104, @p105, @p106, @p107, @p108, @p109, @p110, @p111);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p112, @p113, @p114, @p115, @p116, @p117, @p118, @p119);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p120, @p121, @p122, @p123, @p124, @p125, @p126, @p127);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p128, @p129, @p130, @p131, @p132, @p133, @p134, @p135);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p136, @p137, @p138, @p139, @p140, @p141, @p142, @p143);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p144, @p145, @p146, @p147, @p148, @p149, @p150, @p151);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+      
+      INSERT INTO `Enrollments` (`Code`, `Comment`, `CourseId`, `Score`, `SessionType`, `Status`, `StudentId`, `UpdatedAt`)
+      VALUES (@p152, @p153, @p154, @p155, @p156, @p157, @p158, @p159);
+      SELECT `Id`
+      FROM `Enrollments`
+      WHERE ROW_COUNT() = 1 AND `Id` = LAST_INSERT_ID();
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'backend.Data.ApplicationDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> MySqlConnector.MySqlException (0x80004005): Duplicate entry '38-14' for key 'IX_Enrollments_StudentId_CourseId'
+         at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+         at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+         at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+         at MySqlConnector.MySqlDataReader.NextResultAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 90
+         at MySqlConnector.MySqlDataReader.NextResultAsync(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 49
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---> MySqlConnector.MySqlException (0x80004005): Duplicate entry '38-14' for key 'IX_Enrollments_StudentId_CourseId'
+         at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+         at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+         at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+         at MySqlConnector.MySqlDataReader.NextResultAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 90
+         at MySqlConnector.MySqlDataReader.NextResultAsync(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 49
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+Unhandled exception. Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> MySqlConnector.MySqlException (0x80004005): Duplicate entry '38-14' for key 'IX_Enrollments_StudentId_CourseId'
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 894
+   at MySqlConnector.Core.ResultSet.ReadResultSetHeaderAsync(IOBehavior ioBehavior) in /_/src/MySqlConnector/Core/ResultSet.cs:line 37
+   at MySqlConnector.MySqlDataReader.ActivateResultSet(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 130
+   at MySqlConnector.MySqlDataReader.NextResultAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 90
+   at MySqlConnector.MySqlDataReader.NextResultAsync(CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlDataReader.cs:line 49
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Pomelo.EntityFrameworkCore.MySql.Storage.Internal.MySqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at backend.Data.DataSeeder.SeedAsync() in C:\Users\oussa\Desktop\dotnet\backend\Data\DataSeeder.cs:line 207
+   at Program.<Main>$(String[] args) in C:\Users\oussa\Desktop\dotnet\backend\Program.cs:line 61
+   at Program.<Main>(String[] args)

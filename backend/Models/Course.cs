@@ -6,8 +6,7 @@ namespace backend.Models;
 public class Course
 {
     [Key]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     [MaxLength(20)]
     public string? Code { get; set; }
@@ -33,7 +32,7 @@ public class Course
     [MaxLength(30)]
     public string? Status { get; set; }
 
-    public int? TeacherId { get; set; }
+    public Guid? TeacherId { get; set; }
 
     public Teacher? Teacher { get; set; }
 

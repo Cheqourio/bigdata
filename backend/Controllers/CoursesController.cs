@@ -13,20 +13,50 @@ public class CoursesController(ApplicationDbContext context) : ControllerBase
     [HttpGet]
     public async Task<ActionResult<IEnumerable<Course>>> GetAll()
     {
+        // 1. Récupérer les cours
         var courses = await context.Courses
-            .Include(c => c.Teacher)
             .OrderBy(c => c.Title)
             .ToListAsync();
+
+        // 2. Récupérer les IDs des enseignants
+        var teacherIds = courses
+            .Where(c => c.TeacherId.HasValue)
+            .Select(c => c.TeacherId!.Value)
+            .Distinct()
+            .ToList();
+
+        // 3. Charger les enseignants correspondants
+        var teachers = await context.Teachers
+            .Where(t => teacherIds.Contains(t.Id))
+            .ToDictionaryAsync(t => t.Id);
+
+        // 4. Associer manuellement
+        foreach (var course in courses)
+        {
+            if (course.TeacherId.HasValue && teachers.TryGetValue(course.TeacherId.Value, out var teacher))
+            {
+                course.Teacher = teacher;
+            }
+        }
+
         return Ok(courses);
     }
 
-    [HttpGet("{id:int}")]
-    public async Task<ActionResult<Course>> Get(int id)
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<Course>> Get(Guid id)
     {
         var course = await context.Courses
-            .Include(c => c.Teacher)
             .FirstOrDefaultAsync(c => c.Id == id);
-        return course is null ? NotFound() : Ok(course);
+            
+        if (course is null) return NotFound();
+
+        // Charger manuellement l'enseignant si nécessaire
+        if (course.TeacherId.HasValue)
+        {
+            course.Teacher = await context.Teachers.FindAsync(course.TeacherId.Value);
+        }
+
+        return Ok(course);
     }
 
     [HttpPost]
@@ -38,9 +68,9 @@ public class CoursesController(ApplicationDbContext context) : ControllerBase
         return CreatedAtAction(nameof(Get), new { id = course.Id }, course);
     }
 
-    [HttpPut("{id:int}")]
+    [HttpPut("{id:guid}")]
     [Authorize]
-    public async Task<IActionResult> Update(int id, [FromBody] Course updated)
+    public async Task<IActionResult> Update(Guid id, [FromBody] Course updated)
     {
         var course = await context.Courses.FindAsync(id);
         if (course is null) return NotFound();
@@ -59,9 +89,9 @@ public class CoursesController(ApplicationDbContext context) : ControllerBase
         return NoContent();
     }
 
-    [HttpDelete("{id:int}")]
+    [HttpDelete("{id:guid}")]
     [Authorize]
-    public async Task<IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         var course = await context.Courses.FindAsync(id);
         if (course is null) return NotFound();

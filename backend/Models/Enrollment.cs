@@ -8,20 +8,19 @@ namespace backend.Models;
 public class Enrollment
 {
     [Key]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     [MaxLength(20)]
     public string? Code { get; set; }
 
     [Required]
-    public int StudentId { get; set; }
+    public Guid StudentId { get; set; }
 
     [ValidateNever]
     public Student? Student { get; set; }
 
     [Required]
-    public int CourseId { get; set; }
+    public Guid CourseId { get; set; }
 
     [ValidateNever]
     public Course? Course { get; set; }

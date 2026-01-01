@@ -135,8 +135,8 @@ const GradesPage = ({ token: tokenProp }) => {
       // Créer un payload propre avec seulement les champs nécessaires
       // Ne pas inclure les propriétés de navigation (Student, Course)
       const payload = {
-        studentId: Number(form.studentId),
-        courseId: Number(form.courseId),
+        studentId: form.studentId,
+        courseId: form.courseId,
         score: form.score && form.score !== '' ? Number(form.score) : null,
         status: form.status || null,
         sessionType: form.sessionType || null,

@@ -6,8 +6,7 @@ namespace backend.Models;
 public class AdminUser
 {
     [Key]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     [Required, MaxLength(200)]
     public string Email { get; set; } = default!;

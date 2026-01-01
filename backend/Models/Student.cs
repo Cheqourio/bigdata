@@ -6,8 +6,7 @@ namespace backend.Models;
 public class Student
 {
     [Key]
-    [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-    public int Id { get; set; }
+    public Guid Id { get; set; }
 
     [MaxLength(20)]
     public string? Code { get; set; }
